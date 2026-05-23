@@ -1,0 +1,10 @@
+.country{
+    border: 2px solid goldenrod;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px;
+}
+.country-visited{
+    background-color: burlywood;
+    color: white;
+}

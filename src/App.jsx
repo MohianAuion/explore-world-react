@@ -1,6 +1,9 @@
 
+import { Suspense } from 'react';
 import './App.css'
-import Countries from './Component/countries/Countries'
+import Countries from "./Components/countries/Countries";
+
+const countriesPromise = fetch('https://openapi.programming-hero.com/api/all').then(res => res.json());
 
 function App() {
 
@@ -10,7 +13,9 @@ function App() {
      
       <h2>Explore World</h2>
 
-      <Countries></Countries>
+     <Suspense fallback={<p>Country name are loading...</p>}>
+      <Countries countriesPromise={countriesPromise}></Countries>
+     </Suspense>
     </>
   )
 }
